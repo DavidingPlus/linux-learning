@@ -1,4 +1,5 @@
 target("unix-apue-04-11-times")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/04/11")
     set_kind("binary")
     add_files("times.cpp")
 target_end()

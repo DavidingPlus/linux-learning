@@ -1,14 +1,17 @@
 target("newcoder-linux-01-13-chdir")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/13")
     set_kind("binary")
     add_files("chdir.cpp")
 target_end()
 
 target("newcoder-linux-01-13-mkdir")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/13")
     set_kind("binary")
     add_files("mkdir.cpp")
 target_end()
 
 target("newcoder-linux-01-13-rename")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/13")
     set_kind("binary")
     add_files("rename.cpp")
 target_end()

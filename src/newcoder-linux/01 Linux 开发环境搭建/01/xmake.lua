@@ -1,4 +1,5 @@
 target("newcoder-linux-01-01")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/01")
     set_kind("binary")
     add_files("01.cpp")
 target_end()

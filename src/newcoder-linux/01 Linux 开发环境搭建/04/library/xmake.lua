@@ -1,4 +1,5 @@
 target("newcoder-linux-01-04-library-main")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/04/library")
     set_kind("binary")
     add_files("main.c")
     add_files("src/*.c")

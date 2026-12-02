@@ -1,9 +1,11 @@
 target("newcoder-linux-02-02-fork")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/02")
     set_kind("binary")
     add_files("fork.cpp")
 target_end()
 
 target("newcoder-linux-02-02-hello")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/02")
     set_kind("binary")
     add_files("hello.cpp")
 target_end()

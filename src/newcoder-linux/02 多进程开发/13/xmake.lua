@@ -1,4 +1,5 @@
 target("newcoder-linux-02-13-daemon")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/13")
     set_kind("binary")
     add_files("daemon.cpp")
 target_end()

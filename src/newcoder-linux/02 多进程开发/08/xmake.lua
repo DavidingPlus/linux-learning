@@ -1,19 +1,23 @@
 target("newcoder-linux-02-08-chat1")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/08")
     set_kind("binary")
     add_files("chat1.cpp")
 target_end()
 
 target("newcoder-linux-02-08-chat2")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/08")
     set_kind("binary")
     add_files("chat2.cpp")
 target_end()
 
 target("newcoder-linux-02-08-chat3")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/08")
     set_kind("binary")
     add_files("chat3.cpp")
 target_end()
 
 target("newcoder-linux-02-08-chat4")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/08")
     set_kind("binary")
     add_files("chat4.cpp")
 target_end()

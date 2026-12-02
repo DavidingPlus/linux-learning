@@ -1,5 +1,7 @@
 target("school-course-exp2-05")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/school-course/exp2/05")
     set_kind("binary")
+    set_rundir("$(builddir)/$(plat)/$(arch)/$(mode)/school-course/exp2/05")
     add_files("*.cpp")
 
     before_build(function (target)

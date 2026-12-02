@@ -1,9 +1,11 @@
 target("newcoder-linux-01-07-create")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/07")
     set_kind("binary")
     add_files("create.cpp")
 target_end()
 
 target("newcoder-linux-01-07-open")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/07")
     set_kind("binary")
     add_files("open.cpp")
 target_end()

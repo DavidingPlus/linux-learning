@@ -9,9 +9,9 @@ xmake build school-course-exp4-01
 xmake run school-course-exp4-01                 # f()
 
 xmake build school-course-exp4-02
-cp build/linux/x86_64/debug/school-course-exp4/02/libworld.so build/linux/x86_64/debug/school-course-exp4/02/libfunc.so
+cp build/linux/x86_64/debug/school-course/exp4/02/libworld.so build/linux/x86_64/debug/school-course/exp4/02/libfunc.so
 xmake run school-course-exp4-02                 # Hello World!
-cp build/linux/x86_64/debug/school-course-exp4/02/libchina.so build/linux/x86_64/debug/school-course-exp4/02/libfunc.so
+cp build/linux/x86_64/debug/school-course/exp4/02/libchina.so build/linux/x86_64/debug/school-course/exp4/02/libfunc.so
 xmake run school-course-exp4-02                 # Hello China!
 
 xmake run school-course-exp4-03                 # 两个插件的打印结果

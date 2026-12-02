@@ -27,7 +27,7 @@ g++ -g -O0 src/school-course/exp1/05/main.cpp -o /tmp/multiprocess
    gdb -q /tmp/multiprocess
    ```
 
-   如果使用 xmake 编译，可将 `/tmp/multiprocess` 换为对应的构建产物路径，例如 Linux x86_64 debug 模式下的 `build/linux/x86_64/debug/school-course-exp1-05`。
+   如果使用 xmake 编译，可将 `/tmp/multiprocess` 换为对应的构建产物路径，例如 Linux x86_64 debug 模式下的 `build/linux/x86_64/debug/school-course/exp1/05/school-course-exp1-05`。
 
 2. 在 `(gdb)` 提示符下逐行输入：
 

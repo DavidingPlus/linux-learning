@@ -1,4 +1,5 @@
 target("unix-apue-04-03-access_faccessat")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/04/03")
     set_kind("binary")
     add_files("access_faccessat.cpp")
 target_end()

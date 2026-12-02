@@ -1,4 +1,5 @@
 target("newcoder-linux-01-09-lseek")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/09")
     set_kind("binary")
     add_files("lseek.cpp")
 target_end()

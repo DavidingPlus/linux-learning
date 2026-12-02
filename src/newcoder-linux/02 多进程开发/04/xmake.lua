@@ -1,14 +1,17 @@
 target("newcoder-linux-02-04-exit-_exit")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/04")
     set_kind("binary")
     add_files("exit-_exit.cpp")
 target_end()
 
 target("newcoder-linux-02-04-orphan")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/04")
     set_kind("binary")
     add_files("orphan.cpp")
 target_end()
 
 target("newcoder-linux-02-04-zombie")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/04")
     set_kind("binary")
     add_files("zombie.cpp")
 target_end()

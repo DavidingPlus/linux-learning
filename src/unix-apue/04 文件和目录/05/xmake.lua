@@ -1,4 +1,5 @@
 target("unix-apue-04-05-truncate")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/04/05")
     set_kind("binary")
     add_files("truncate.cpp")
 target_end()

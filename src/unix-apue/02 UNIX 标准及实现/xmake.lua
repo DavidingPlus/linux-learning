@@ -1,4 +1,5 @@
 target("unix-apue-02-sysconf_pathconf")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/02")
     set_kind("binary")
     add_files("sysconf_pathconf.cpp")
     add_files("tools.cpp")

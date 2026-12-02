@@ -1,4 +1,5 @@
 target("unix-apue-04-01-stat_ls")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/04/01")
     set_kind("binary")
     add_files("stat_ls.cpp")
 target_end()

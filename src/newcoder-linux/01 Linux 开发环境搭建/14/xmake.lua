@@ -1,4 +1,5 @@
 target("newcoder-linux-01-14-readFileNum")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/14")
     set_kind("binary")
     add_files("readFileNum.cpp")
 target_end()

@@ -1,4 +1,5 @@
 target("unix-apue-04-02-open_onlyread")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/04/02")
     set_kind("binary")
     add_files("open_onlyread.cpp")
 target_end()

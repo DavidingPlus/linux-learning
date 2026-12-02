@@ -1,4 +1,5 @@
 target("unix-apue-05-01-fwide")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/unix-apue/05/01")
     set_kind("binary")
     add_files("fwide.cpp")
 target_end()

@@ -1,19 +1,23 @@
 target("newcoder-linux-02-11-sigaction")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/11")
     set_kind("binary")
     add_files("sigaction.cpp")
 target_end()
 
 target("newcoder-linux-02-11-sigchld")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/11")
     set_kind("binary")
     add_files("sigchld.cpp")
 target_end()
 
 target("newcoder-linux-02-11-sigprocmask")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/11")
     set_kind("binary")
     add_files("sigprocmask.cpp")
 target_end()
 
 target("newcoder-linux-02-11-sigset")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/11")
     set_kind("binary")
     add_files("sigset.cpp")
 target_end()

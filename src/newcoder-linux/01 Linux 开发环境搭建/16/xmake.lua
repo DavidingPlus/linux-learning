@@ -1,4 +1,5 @@
 target("newcoder-linux-01-16-fcntl")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/16")
     set_kind("binary")
     add_files("fcntl.cpp")
 target_end()

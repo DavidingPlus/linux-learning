@@ -1,10 +1,12 @@
 target("newcoder-linux-01-06-main")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/06")
     set_kind("binary")
     add_files("main.cpp")
     add_files("bubble.cpp", "select.cpp")
 target_end()
 
 target("newcoder-linux-01-06-test")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/01/06")
     set_kind("binary")
     add_files("test.c")
 target_end()

@@ -1,4 +1,5 @@
 target("newcoder-linux-02-01-sleep")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/01")
     set_kind("binary")
     add_files("sleep.cpp")
 target_end()

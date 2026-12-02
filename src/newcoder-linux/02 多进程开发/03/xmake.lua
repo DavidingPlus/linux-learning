@@ -1,19 +1,23 @@
 target("newcoder-linux-02-03-execl")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/03")
     set_kind("binary")
     add_files("execl.cpp")
 target_end()
 
 target("newcoder-linux-02-03-execlp")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/03")
     set_kind("binary")
     add_files("execlp.cpp")
 target_end()
 
 target("newcoder-linux-02-03-execv")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/03")
     set_kind("binary")
     add_files("execv.cpp")
 target_end()
 
 target("newcoder-linux-02-03-hello")
+    set_targetdir("$(builddir)/$(plat)/$(arch)/$(mode)/newcoder-linux/02/03")
     set_kind("binary")
     add_files("hello.cpp")
 target_end()

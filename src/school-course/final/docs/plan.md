@@ -104,34 +104,54 @@
   └─ 工作线程：读取日志、调用插件、累计统计、报告进度
 ```
 
-建议目录如下，具体文件名可以在实现时微调，但不再增加框架层：
+业务源码放在项目的 `src/` 下，按功能模块划分；测试放在同级 `tests/`。有行为的类使用一组同名 `.h/.cpp` 分离声明与实现：
 
 ```text
 src/school-course/final/
 ├─ docs/
 │  └─ plan.md
-├─ common/
-│  ├─ socket.h / socket.cpp       # 建连、完整收发、消息分帧
-│  ├─ objects.h / objects.cpp     # 任务、节点、报告及序列化
-│  ├─ serializer.h / serializer.cpp
-│  ├─ isserializable.h
-│  ├─ log.h / log.cpp             # 两类日志解析、统一记录
-│  └─ plugin.h / plugin.cpp       # 动态库加载、规则接口
-├─ center.cpp
-├─ node.cpp                       # 同一程序通过参数区分 A、B
-├─ plugins/
-│  ├─ auth_rule.cpp
-│  └─ http_rule.cpp               # 编译成 v1、v2 两个版本
+├─ src/
+│  ├─ center_main.cpp             # 中心入口与预处理子进程
+│  ├─ node_main.cpp               # 同一程序通过参数区分 A、B
+│  ├─ core/
+│  │  ├─ center.h / center.cpp
+│  │  ├─ node.h / node.cpp
+│  │  ├─ connection.h            # 中心持有的连接状态
+│  │  └─ analysis.h / analysis.cpp
+│  ├─ models/
+│  │  ├─ task_state.h / task_state.cpp
+│  │  ├─ node_state.h / node_state.cpp
+│  │  ├─ report.h / report.cpp
+│  │  └─ log_record.h            # 统一日志记录
+│  ├─ serialization/
+│  │  ├─ isserializable.h
+│  │  ├─ object_type.h           # 序列化类型标识
+│  │  ├─ serializer.h / serializer.cpp
+│  │  └─ object_codec.h / object_codec.cpp
+│  ├─ plugins/
+│  │  ├─ plugin.h / plugin.cpp
+│  │  ├─ rule.h / rule.cpp
+│  │  ├─ rule_set.h / rule_set.cpp
+│  │  ├─ plugin_api.h            # 插件 C 导出接口
+│  │  └─ rules/
+│  │     ├─ auth_rule.cpp
+│  │     └─ http_rule.cpp         # 编译成 v1、v2 两个版本
+│  └─ utils/
+│     ├─ socket.h / socket.cpp   # 建连、完整收发、消息分帧
+│     ├─ log.h / log.cpp         # 两类日志解析与标准化
+│     └─ validation.h / validation.cpp
+├─ tests/
+│  ├─ test.cpp                   # 少量 GoogleTest
+│  └─ demo.py                    # 三进程集成验收
 ├─ data/
 │  ├─ auth.log
 │  └─ access.log
-├─ tests/
-│  ├─ test.cpp                    # 少量 GoogleTest
-│  └─ demo.py                     # 三进程集成验收
 ├─ Makefile
 ├─ xmake.lua
 └─ README.md
 ```
+
+纯接口、纯数据结构、枚举和插件 C 导出声明可以只保留头文件；工具函数按职责组织，不强行包装成类。入口、插件导出实现和测试文件不要求有配套头文件。
 
 运行时生成的标准化日志、节点收到的 `.so`、状态文件和演示输出放在构建目录或临时目录，不提交生成文件。
 

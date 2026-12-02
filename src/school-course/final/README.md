@@ -148,17 +148,40 @@ quit
 
 每条记录无论满足多少异常条件，只增加一次异常数。范围使用从 0 开始的 `[begin, end)`，`next_record` 为下一条待处理位置。
 
-## 代码与平时实验的对应
+## 代码组织
+
+业务源码和插件放在 `src/`，按功能模块划分；测试代码和验收脚本放在同级的 `tests/`：
+
+```text
+final/
+├─ src/
+│  ├─ center_main.cpp           # 中心入口：参数、预处理子进程、监听
+│  ├─ node_main.cpp             # 节点入口：参数、连接
+│  ├─ core/                    # 中心、节点、连接状态和分析流程
+│  ├─ models/                  # 日志记录、任务状态、节点状态和报告
+│  ├─ serialization/           # 序列化接口、类型标识、对象编解码和文件存取
+│  ├─ plugins/                 # 动态库加载、规则、规则集与插件接口
+│  │  └─ rules/                # 登录规则与 HTTP 规则实现
+│  └─ utils/                   # Socket、日志解析与预处理、名称校验
+└─ tests/                       # GoogleTest 与三进程验收脚本
+```
+
+有行为的类各占一组同名 `.h/.cpp`，头文件声明接口，源文件实现方法；跨模块引用以 `src/` 为包含根目录，例如 `#include "models/task_state.h"`。纯接口 `IsSerializable`、纯数据结构 `LogRecord` 和 `Connection` 只保留头文件；枚举、插件 C 接口和工具函数按职责单独组织，不额外包装成类。
+
+`core` 协调业务，`models` 保存业务状态，`serialization` 负责对象编码与恢复，`plugins` 管理规则生命周期，`utils` 提供底层工具。程序入口只负责启动，测试直接复用这些模块。
+
+### 与平时实验的对应
 
 | 文件 | 职责与复用来源 |
 | --- | --- |
-| `center.cpp` | 中心命令、双节点状态、任务表、迁移协调；启动进程参考实验一 |
-| `node.cpp` | 接收主线程、工作线程和独立心跳线程 |
-| `common/socket.*` | 实验三的建连、完整发送逻辑，补充完整接收和消息分帧 |
-| `common/isserializable.h`、`serializer.*`、`objects.*` | 实验二的接口、类型注册和多对象恢复，改为文本流编码 |
-| `common/plugin.*` | 实验四的动态库句柄管理，增加检测函数和规则集 |
-| `common/log.*` | 两类日志解析、标准化与可接续分析循环 |
-| `plugins/` | 登录规则、HTTP 规则 |
+| `src/center_main.cpp`、`src/core/center.*` | 中心启动、命令、双节点状态、任务表、迁移协调；启动进程参考实验一 |
+| `src/node_main.cpp`、`src/core/node.*` | 节点启动、接收主线程、工作线程和独立心跳线程 |
+| `src/models/task_state.*`、`node_state.*`、`report.*` | 任务、节点和报告各自的状态与流编码 |
+| `src/utils/socket.*` | 实验三的建连、完整发送逻辑，补充完整接收和消息分帧 |
+| `src/serialization/` | 实验二的接口、类型注册和多对象恢复，改为文本流编码 |
+| `src/plugins/plugin.*`、`rule.*`、`rule_set.*` | 实验四的动态库句柄管理、检测函数和规则集分别组织 |
+| `src/utils/log.*`、`src/core/analysis.*` | 两类日志解析与标准化、可接续分析循环 |
+| `src/plugins/rules/` | 登录规则、HTTP 规则 |
 | `tests/test.cpp` | 解析、插件边界、对象恢复、检查点接续、消息分帧 |
 | `tests/demo.py` | 三进程完整验收 |
 

@@ -35,3 +35,5 @@ xmake run school-course-exp1-06         # 运行 GoogleTest 测试
 
 校内课程实验位于 `src/school-course/exp1`：`04` 使用 Makefile 构建，`05` 演示 GDB 多进程调试，`06` 使用 GoogleTest，`07` 演示 Valgrind 内存检测。`04` 的 xmake 目标会调用 Makefile；GoogleTest 由 xmake 管理，缺少依赖时可能需要下载安装。`05` 和 `07` 的复现步骤见各自目录下的 README。
 
+期末综合实验位于 `src/school-course/final`，实现中心与双节点的日志分析、规则在线更新和任务迁移。执行 `make -C src/school-course/final test` 可构建并验证完整流程，手动运行步骤见该目录下的 README。
+

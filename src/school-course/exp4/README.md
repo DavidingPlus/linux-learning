@@ -31,8 +31,7 @@ xmake run school-course-exp4-06 2
 验证六步的输出、插件替换及错误处理（Python 3）：
 
 ```bash
-for n in 01 02 03 04 05 06; do xmake build school-course-exp4-$n; done
-python3 src/school-course/exp4/test.py build/linux/x86_64/debug/school-course-exp4
+xmake run school-course-exp4-test
 ```
 
 测试在临时目录中复制并运行构建产物，不改变第二步当前选用的插件。

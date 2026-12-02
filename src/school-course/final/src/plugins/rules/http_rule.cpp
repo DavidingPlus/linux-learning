@@ -1,4 +1,4 @@
-#include "../common/plugin.h"
+#include "plugins/plugin_api.h"
 
 
 extern "C" int api_version() { return 1; }

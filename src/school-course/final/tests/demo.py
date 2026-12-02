@@ -36,7 +36,8 @@ def wait_for(text):
         line = events.get(timeout=remaining)
         print(line, flush=True)
         history.append(line)
-        assert not line.startswith(("ERROR", "DISCONNECTED", "RULE_FAILED", "CENTER_EXIT")), line
+        assert not line.startswith(
+            ("ERROR", "DISCONNECTED", "RULE_FAILED", "CENTER_EXIT")), line
         if text in line:
             return line
 
@@ -82,8 +83,10 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
         command(center, "run http-v1 B http 0 1000")
         wait_for("PROGRESS task=auth-v1")
         wait_for("PROGRESS task=http-v1")
-        assert counts(wait_for("REPORT task=auth-v1")) == (1000, 600, 300, 100, 400, 1000)
-        assert counts(wait_for("REPORT task=http-v1")) == (1000, 700, 100, 200, 300, 1000)
+        assert counts(wait_for("REPORT task=auth-v1")
+                      ) == (1000, 600, 300, 100, 400, 1000)
+        assert counts(wait_for("REPORT task=http-v1")
+                      ) == (1000, 700, 100, 200, 300, 1000)
         assert max(i for i, line in enumerate(history) if line.startswith("START ")) < min(
             i for i, line in enumerate(history) if line.startswith("REPORT "))
 
@@ -93,7 +96,8 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
         command(center, "run http-v2 A http 0 1000")
         baseline = counts(wait_for("REPORT task=http-v2"))
         assert baseline == (1000, 700, 100, 200, 600, 1000)
-        assert all(process.poll() is None for process in processes), "process restarted or exited"
+        assert all(
+            process.poll() is None for process in processes), "process restarted or exited"
 
         command(center, "run migrated A http 0 1000")
         wait_for("PROGRESS task=migrated")
@@ -124,7 +128,8 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
 
         command(center, "quit")
         for process in processes:
-            assert process.wait(timeout=10) == 0, f"process {process.args} failed"
+            assert process.wait(
+                timeout=10) == 0, f"process {process.args} failed"
         reader.join(timeout=2)
         print("综合实验验证通过：双任务并发、规则在线更新、任务迁移、对象保存恢复。", flush=True)
     except BaseException:
